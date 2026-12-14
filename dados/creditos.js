@@ -35,9 +35,9 @@ URBANA_DADOS["creditos"] = {
       ]
     },
     {
-      "titulo": "Apoio de Produção: ",
+      "titulo": "Apoio de produção",
       "nomes": [
-        "Projeto Escola Integrada da Escola Municipal Carolina Maria de Jesus em parceria com a direção,(Alexandra e Priscila)."
+        "Projeto Escola Integrada da Escola Municipal Carolina Maria de Jesus em parceria com a direção (Alexandra e Priscila)."
       ]
     }
   ],

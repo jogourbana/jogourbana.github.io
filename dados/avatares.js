@@ -5,7 +5,7 @@ URBANA_DADOS["avatares"] = {
   "avatares": [
     {
       "id": "avatar_01",
-      "nome": "LARA ",
+      "nome": "LARA",
       "descricao": "",
       "retrato": "assets/avatares/avatar_01/retrato.webp",
       "nivel_minimo": 8,

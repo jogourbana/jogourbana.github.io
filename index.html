@@ -6,6 +6,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#17141d">
+<!-- v2.99 (segurança): o navegador só aceita arquivos do próprio jogo (nada de scripts, imagens ou pedidos para outros sites) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>
+/* v2.99 (segurança): o Urbana não abre dentro de outro site (moldura/iframe). Quem tentar embutir o jogo
+   numa página de outra pessoa vê só um link para o endereço oficial. */
+(function () {
+  var fora = false; try { fora = window.top !== window.self; } catch (e) { fora = true; }
+  if (!fora) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.textContent = '';
+    var a = document.createElement('a'); a.href = location.href; a.target = '_top'; a.rel = 'noopener';
+    a.textContent = 'Abrir o Urbana'; a.style.cssText = 'color:#9be21b;font:700 20px system-ui,sans-serif';
+    document.body.style.cssText = 'background:#17141d;display:grid;place-items:center;min-height:100vh;margin:0';
+    document.body.appendChild(a);
+  });
+})();
+</script>
 <title>Urbana</title>
 <!-- v2.85: ícone do jogo e app instalável (manifest + sw.js, só na versão publicada) -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones/favicon-32.png">
@@ -82,7 +100,7 @@
 <script src="assets/mapa/mapa.js"></script>
 <script src="assets/mapa/detalhes.js"></script>
 <!-- Sistemas (regras e dados) -->
-<script src="src/jogo.min.js?v=2.98"></script>
+<script src="src/jogo.min.js?v=2.99"></script>
 
 
 

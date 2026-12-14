@@ -1,5 +1,20 @@
 # Urbana — registro de versões
 
+## 2.99 — 14/12/2026 (auditoria de segurança)
+
+- **Arquivo de partida adulterado** (Continuar → Importar, ou mexendo no armazenamento do navegador): apelido fica com
+  no máximo 20 letras; XP, moedas e latas ficam entre 0 e 9.999.999; arquivo com mais de 5 MB nem é lido; identificador
+  estranho vira um novo. Antes dava para importar um apelido de 300 mil letras e 10^22 moedas.
+- **Proteção do navegador (Content-Security-Policy)** no jogo e na página de privacidade: só arquivos do próprio jogo
+  são aceitos — nenhum script, imagem ou pedido para outro site, mesmo que alguém consiga injetar algo.
+- **O jogo não abre dentro de outro site** (moldura/iframe): quem embutir o Urbana numa página de outra pessoa vê só
+  um link para o endereço oficial.
+- Atalhos "Abrir Urbana" (Windows/Linux): o servidor local agora só atende o próprio computador (antes ficava aberto
+  para a rede da escola, mostrando a pasta inteira — inclusive originais e cópias de segurança na pasta do professor).
+- Conteúdo: "LARA " sem espaço no fim; créditos "Apoio de produção"; missão "Deixe sua marca" dizia "murais"
+  (que são os grafites reais) — agora "muros livres".
+- Teste novo `invasor` (arquivos maliciosos, XSS, poluição de protótipo, números absurdos, pedidos para fora).
+
 ## 2.98 — 02/12/2026
 
 - **Rastro parado no chão:** a linha roxa não sai mais do pé do personagem. Ela fica desenhada na rua (as setas também

@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- v2.99 (segurança): o navegador só aceita arquivos do próprio jogo (nada de scripts, imagens ou pedidos para outros sites) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>
+/* v2.99 (segurança): o Urbana não abre dentro de outro site (moldura/iframe). Quem tentar embutir o jogo
+   numa página de outra pessoa vê só um link para o endereço oficial. */
+(function () {
+  var fora = false; try { fora = window.top !== window.self; } catch (e) { fora = true; }
+  if (!fora) return;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.textContent = '';
+    var a = document.createElement('a'); a.href = location.href; a.target = '_top'; a.rel = 'noopener';
+    a.textContent = 'Abrir o Urbana'; a.style.cssText = 'color:#9be21b;font:700 20px system-ui,sans-serif';
+    document.body.style.cssText = 'background:#17141d;display:grid;place-items:center;min-height:100vh;margin:0';
+    document.body.appendChild(a);
+  });
+})();
+</script>
 <title>Urbana · Privacidade e termos de uso</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones/favicon-32.png">
 <!-- v2.94: página pública com o Aviso de Privacidade e os Termos de Uso.

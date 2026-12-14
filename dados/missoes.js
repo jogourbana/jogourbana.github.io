@@ -156,7 +156,7 @@ URBANA_DADOS["missoes"] = {
     {
       "id": "missao_013",
       "titulo": "Deixe sua marca",
-      "descricao": "Pinte todos os murais disponíveis. ",
+      "descricao": "Pinte todos os muros livres do bairro.",
       "tipo": "pintar_muros",
       "meta": 94,
       "recompensa": {
